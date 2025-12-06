@@ -1,0 +1,50 @@
+@import '@/styles/_variables.scss';
+
+.registerContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.appHeader {   text-align: center;
+  margin-bottom: 40px; // Espacio entre la insignia y la tarjeta de login 
+  }
+
+
+.appTitle {  font-size: 5rem; // Tamaño grande para el nombre de la app
+  font-weight: 700;
+  color: $color-negro-mate; 
+}
+  
+.slogan {   font-size: 1.25rem;
+  color: $texto-secundario;
+  margin-top: 8px; 
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 24px;
+  font-size: 1.7rem;
+}
+
+.divider {
+  text-align: center;
+  margin: 20px 0;
+  color: $texto-secundario;
+}
+
+.loginLink {
+    // ... similar a .registerLink en Login.module.scss
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.9rem;
+    color: $texto-secundario;
+    a {
+        color: $color-azul-suave;
+        font-weight: 600;
+        text-decoration: none;
+    }
+}

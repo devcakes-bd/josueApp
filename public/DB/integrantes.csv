@@ -1,0 +1,5 @@
+id,primer_nombre,segundo_nombre,primer_apellido,segundo_apellido,tipo_documento,numero_documento,fecha_nacimiento,genero,es_bautizado,es_sellado,es_servidor,ministerio,fecha_bautizado,ciudad_residencia,departamento,pais,distrito,telefono,mail,padre,madre,es_visita
+1,Juan,David,Perez,Gomez,CC,12345678,1990-05-15,Masculino,TRUE,TRUE,TRUE,Alabanza,2010-03-20,Medellin,Antioquia,Colombia,Distrito 1,3101234567,juan.perez@email.com,Pedro Perez,Maria Gomez,FALSE
+2,Ana,Maria,Garcia,Lopez,CC,87654321,1992-11-22,Femenino,TRUE,FALSE,TRUE,Escuela Dominical,2012-08-10,Bello,Antioquia,Colombia,Distrito 1,3207654321,ana.garcia@email.com,Luis Garcia,Sofia Lopez,FALSE
+3,Carlos,Andres,Rodriguez,Martinez,TI,1029384756,2005-01-30,Masculino,FALSE,FALSE,FALSE,,2022-06-05,Bogota,Cundinamarca,Colombia,Distrito 2,3001122334,carlos.r@email.com,Jorge Rodriguez,Laura Martinez,FALSE
+4,Sofia,,Jimenez,Castro,RC,1122334455,2018-07-12,Femenino,FALSE,FALSE,FALSE,,,,Cali,Valle del Cauca,Colombia,Distrito 3,3159988776,sofia.j@email.com,Mateo Jimenez,Camila Castro,TRUE

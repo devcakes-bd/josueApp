@@ -1,0 +1,171 @@
+@use "sass:color";
+@import '@/styles/_variables.scss';
+
+/* Estilos para el formulario de seguimiento */
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+
+  .headerInfo {
+    h3 {
+      margin: 0 0 5px 0;
+      color: var(--text-primary);
+    }
+    p {
+      margin: 2px 0;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+  }
+
+  .historialBtn {
+    background-color: #17a2b8;
+    color: white;
+    &:hover {
+      background-color: color.scale(#17a2b8, $lightness: -10%);
+    }
+  }
+}
+
+.historialSection {
+  background-color: var(--bg-primary); /* Fondo ligeramente diferente al de la tarjeta */
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border-color);
+
+  h4 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: var(--text-primary);
+  }
+
+  .historialTable {
+    width: 100%;
+    border-collapse: collapse;
+
+    th,
+    td {
+      padding: 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-primary);
+    }
+
+    th {
+      background-color: var(--bg-secondary);
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .iconBtn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.2rem;
+      padding: 5px;
+      &:hover {
+        transform: scale(1.1);
+      }
+    }
+  }
+}
+
+.formSection {
+  label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  .textArea {
+    width: 100%;
+    min-height: 150px;
+    padding: 12px;
+    font-size: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    resize: vertical;
+    font-family: inherit;
+    background-color: var(--input-bg);
+    color: var(--text-primary);
+    
+    &:focus {
+      outline: none;
+      border-color: var(--accent-color);
+      box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.25);
+    }
+  }
+}
+
+.footerButtons {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+}
+
+.cancelBtn {
+  background-color: #6c757d !important;
+  color: white !important;
+  &:hover {
+    background-color: color.scale(#6c757d, $lightness: -10%) !important;
+  }
+}
+
+.modalButtons {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.successModal {
+  text-align: center;
+  h2 {
+    color: #28a745;
+    margin-bottom: 10px;
+  }
+  p {
+    margin-bottom: 20px;
+    color: var(--text-primary);
+  }
+  .timer {
+    font-size: 1.2rem;
+    margin: 20px 0;
+    padding: 10px;
+    background-color: rgba(40, 167, 69, 0.1); /* Fondo verde transparente */
+    border-radius: 5px;
+    color: #28a745;
+  }
+}
+
+.detalleNota {
+  color: var(--text-primary);
+  h3 {
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+    color: var(--text-primary);
+  }
+  .notaContent {
+    background-color: var(--bg-primary);
+    padding: 15px;
+    border-radius: 5px;
+    margin: 15px 0;
+    white-space: pre-wrap;
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+  }
+}

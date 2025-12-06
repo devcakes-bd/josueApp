@@ -1,0 +1,31 @@
+@import '../../../styles/_variables.scss';
+
+.cardContainer {
+  background-color: var(--bg-secondary);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--border-color);
+  width: 100%;
+  height: 100%; /* Asegurar que ocupe toda la altura del contenedor padre */
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); /* Transición suave unificada */
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Centrar contenido verticalmente si es necesario */
+
+  h2 {
+    color: var(--text-primary);
+    margin-top: 0;
+  }
+
+  p {
+    color: var(--text-secondary);
+  }
+
+  &:hover {
+    border-color: var(--accent-color);
+    transform: translateY(-5px); /* Efecto de elevación unificado */
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1); /* Sombra más pronunciada al hover */
+  }
+}

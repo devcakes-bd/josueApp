@@ -1,0 +1,247 @@
+@import '@/styles/_variables.scss';
+
+.reportOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  z-index: 2000;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-bottom: 80px; /* Espacio para los botones fijos */
+}
+
+.reportContainer {
+  width: 100%;
+  max-width: 850px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  height: calc(100% - 40px); /* Altura ajustada para permitir scroll interno si se desea, o dejar que el overlay scrollee */
+  overflow-y: auto; /* Scroll en el contenedor del reporte */
+  padding: 0 20px; /* Padding lateral */
+}
+
+/* Contenedor de botones fijo en la parte inferior */
+.noPrint {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: rgba(30, 42, 59, 0.95); /* Fondo oscuro semitransparente */
+  padding: 15px 20px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  z-index: 2100;
+  border-top: 1px solid var(--border-color);
+  backdrop-filter: blur(5px);
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.3);
+
+  /* Asegurar que los botones no sean demasiado anchos */
+  button {
+    width: auto !important; /* Forzar ancho automático */
+    min-width: 120px;
+    max-width: 250px;
+    flex: 0 1 auto; /* No crecer innecesariamente */
+  }
+}
+
+.reportPaper {
+  background-color: white;
+  color: black;
+  padding: 40px;
+  min-height: 1100px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+  overflow-x: hidden;
+  margin-bottom: 40px; /* Margen extra al final */
+}
+
+.header {
+  text-align: center;
+  border-bottom: 2px solid #000;
+  padding-bottom: 20px;
+  margin-bottom: 30px;
+
+  h1 {
+    font-size: 1.5rem;
+    margin: 0;
+    text-transform: uppercase;
+    line-height: 1.3;
+  }
+
+  h2 {
+    font-size: 1.2rem;
+    margin: 5px 0 0;
+    font-weight: 500;
+  }
+}
+
+.metaData {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  border-top: 1px solid #eee;
+  padding-top: 10px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.reportBody {
+  margin-bottom: 40px;
+}
+
+.reportTitle {
+  font-size: 1.4rem;
+  text-align: center;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  color: #001f3f;
+}
+
+.reportSubtitle {
+  font-size: 1.1rem;
+  text-align: center;
+  margin-bottom: 30px;
+  color: #666;
+  font-weight: normal;
+}
+
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.reportTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  min-width: 600px;
+
+  th, td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: left;
+    font-size: 0.95rem;
+  }
+
+  th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+    color: black;
+  }
+}
+
+.emptyState {
+  text-align: center;
+  font-style: italic;
+  color: #666;
+  margin-top: 40px;
+}
+
+.footer {
+  margin-top: 50px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #999;
+  border-top: 1px solid #eee;
+  padding-top: 10px;
+}
+
+@media (max-width: 768px) {
+  .reportOverlay {
+    padding-bottom: 100px; /* Más espacio en móviles */
+  }
+
+  .reportContainer {
+    padding: 0 10px;
+  }
+
+  .reportPaper {
+    padding: 20px;
+    min-height: auto;
+  }
+
+  .header h1 {
+    font-size: 1.2rem;
+  }
+
+  .metaData {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .noPrint {
+    padding: 15px;
+    flex-direction: column-reverse; /* Botón principal arriba en móviles */
+    gap: 10px;
+    
+    button {
+      width: 100% !important; /* En móviles sí queremos ancho completo para facilitar el toque */
+      margin: 0 !important;
+      max-width: none;
+    }
+  }
+}
+
+@media print {
+  /* Ocultar encabezados y pies de página del navegador */
+  @page {
+    margin: 0;
+    size: auto;
+  }
+
+  .reportOverlay {
+    position: static;
+    background: none;
+    padding: 0;
+    overflow: visible;
+    display: block;
+  }
+
+  .noPrint {
+    display: none;
+  }
+
+  .reportContainer {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    height: auto;
+    overflow: visible;
+  }
+
+  .reportPaper {
+    box-shadow: none;
+    padding: 2cm; /* Agregar margen interno para compensar el margin: 0 de @page */
+    min-height: auto;
+    overflow: visible;
+    margin-bottom: 0;
+  }
+
+  .tableWrapper {
+    overflow: visible;
+  }
+
+  .reportTable {
+    min-width: auto;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .reportOverlay, .reportOverlay * {
+    visibility: visible;
+  }
+
+  .reportOverlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+}

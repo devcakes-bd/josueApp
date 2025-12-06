@@ -1,0 +1,11 @@
+{
+  "loginSuccess": {
+    "nombre": "Pastor General",
+    "email": "admin@josue.com",
+    "rol": "Admin",
+    "sessionToken": "jwt-de-sesion-generado-por-el-backend-xyz"
+  },
+  "loginError": {
+    "message": "Usuario o contraseña incorrectos."
+  }
+}

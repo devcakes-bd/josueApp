@@ -1,0 +1,200 @@
+@import '@/styles/_variables.scss';
+
+/* Estilos para la grilla, buscador y paginación */
+.toolbar {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.backButton {
+  background: none;
+  border: none;
+  padding: 10px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+}
+.viewTitle {
+  margin-left: 15px;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.grid {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 20px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+
+  th, td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-primary);
+  }
+  th {
+    background-color: var(--bg-primary);
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+  }
+  tr:last-child td {
+    border-bottom: none;
+  }
+  tr:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+  }
+}
+.actionButtons {
+  display: flex;
+  gap: 10px;
+}
+.actionBtn {
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  background-color: var(--button-bg);
+  color: var(--button-text);
+  font-size: 0.9rem;
+  transition: background-color 0.2s, filter 0.2s;
+
+  &:hover {
+    filter: brightness(1.1);
+  }
+
+  &.secondary {
+    background-color: transparent;
+    border: 1px solid var(--accent-color);
+    color: var(--accent-color);
+    
+    &:hover {
+      background-color: rgba(59, 130, 246, 0.1);
+    }
+  }
+}
+.pagination {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  button {
+    padding: 8px 14px;
+    border: none;
+    background-color: transparent;
+    color: var(--text-primary);
+    border-radius: 8px;
+    cursor: pointer;
+    
+    &.activePage {
+      background-color: var(--accent-color);
+      color: white;
+    }
+    &:hover:not(.activePage) {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+  }
+}
+
+/* Modal Styles within the list component context */
+.historialTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  
+  th, td {
+    padding: 10px;
+    border-bottom: 1px solid var(--border-color);
+    text-align: left;
+    color: var(--text-primary);
+  }
+  th {
+    background-color: var(--bg-primary);
+    font-weight: 600;
+  }
+}
+
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* Responsive: Card View para móviles */
+@media (max-width: 768px) {
+  .grid {
+    display: block;
+    background: transparent;
+    box-shadow: none;
+    border: none;
+
+    thead {
+      display: none;
+    }
+    tbody {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    tr {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-secondary);
+      border-radius: 12px;
+      padding: 15px;
+      box-shadow: var(--card-shadow);
+      border: 1px solid var(--border-color);
+    }
+    td {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-primary);
+      
+      &:last-child {
+        border-bottom: none;
+        margin-top: 10px;
+        flex-direction: column;
+        gap: 10px;
+        align-items: stretch;
+      }
+
+      &:before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+      }
+    }
+  }
+  
+  .actionButtons {
+    flex-direction: column;
+    width: 100%;
+    .actionBtn {
+      width: 100%;
+      text-align: center;
+    }
+  }
+}

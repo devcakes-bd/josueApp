@@ -1,0 +1,18 @@
+// src/styles/global.scss
+
+// 1. Importar las variables para que estén disponibles globalmente
+@import './_variables.scss';
+
+// 2. Reseteo Básico y Estilos Globales
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: $background-principal;
+  color: $texto-principal;
+  line-height: 1.6;
+}
